@@ -3,6 +3,7 @@ const ctx = canvas.getContext('2d');
 const scoreEl = document.getElementById('score');
 const statusEl = document.getElementById('status');
 const restartBtn = document.getElementById('restartBtn');
+const touchButtons = document.querySelectorAll('.ctrl[data-dir]');
 
 const gridSize = 20;
 const tileCount = canvas.width / gridSize;
@@ -44,7 +45,7 @@ function resetGame() {
   gameOver = false;
   started = false;
   scoreEl.textContent = String(score);
-  statusEl.textContent = 'Use arrow keys or WASD to start.';
+  statusEl.textContent = 'Use arrow keys/WASD or touch controls to start.';
   statusEl.classList.remove('game-over');
   placeFood();
   draw();
@@ -101,6 +102,20 @@ function step() {
   draw();
 }
 
+function applyDirection(picked) {
+  if (!picked) return;
+
+  const reverse = picked.x === -direction.x && picked.y === -direction.y;
+  if (reverse) return;
+
+  nextDirection = picked;
+
+  if (!started && !gameOver) {
+    started = true;
+    statusEl.textContent = 'Running…';
+  }
+}
+
 function setDirectionFromKey(key) {
   const map = {
     ArrowUp: { x: 0, y: -1 },
@@ -113,26 +128,33 @@ function setDirectionFromKey(key) {
     d: { x: 1, y: 0 },
   };
 
-  const picked = map[key];
-  if (!picked) {
-    return;
-  }
+  applyDirection(map[key]);
+}
 
-  const reverse = picked.x === -direction.x && picked.y === -direction.y;
-  if (reverse) {
-    return;
-  }
-
-  nextDirection = picked;
-
-  if (!started && !gameOver) {
-    started = true;
-    statusEl.textContent = 'Running…';
-  }
+function setDirectionFromTouch(dir) {
+  const map = {
+    up: { x: 0, y: -1 },
+    down: { x: 0, y: 1 },
+    left: { x: -1, y: 0 },
+    right: { x: 1, y: 0 },
+  };
+  applyDirection(map[dir]);
 }
 
 window.addEventListener('keydown', (event) => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault();
+  }
   setDirectionFromKey(event.key);
+});
+
+touchButtons.forEach((btn) => {
+  const run = (event) => {
+    event.preventDefault();
+    setDirectionFromTouch(btn.dataset.dir);
+  };
+  btn.addEventListener('click', run);
+  btn.addEventListener('touchstart', run, { passive: false });
 });
 
 restartBtn.addEventListener('click', () => {

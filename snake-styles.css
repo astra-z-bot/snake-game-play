@@ -2,14 +2,21 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  min-height: 100%;
+}
+
+body {
   min-height: 100vh;
   display: grid;
   place-items: center;
   background: #0f172a;
   color: #e2e8f0;
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  padding: 16px;
+  touch-action: manipulation;
 }
 
 .game-wrap {
@@ -32,6 +39,7 @@ h1 {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.75rem;
+  gap: 10px;
 }
 
 .hud p {
@@ -40,10 +48,10 @@ h1 {
 
 button {
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #22c55e;
   color: #052e16;
-  padding: 0.45rem 0.8rem;
+  padding: 0.55rem 0.9rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -58,6 +66,9 @@ button:hover {
   border: 1px solid #334155;
   background: #020617;
   border-radius: 8px;
+  display: block;
+  margin-inline: auto;
+  touch-action: none;
 }
 
 .status {
@@ -69,4 +80,32 @@ button:hover {
 .status.game-over {
   color: #f87171;
   font-weight: 700;
+}
+
+.touch-controls {
+  margin-top: 10px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.ctrl-row {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  gap: 8px;
+}
+
+.ctrl {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+@media (min-width: 820px) {
+  .touch-controls {
+    display: none;
+  }
 }
